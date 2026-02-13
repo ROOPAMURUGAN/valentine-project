@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For My Nickal 💖</title>
+
+<style>
+body{
+  margin:0;
+  font-family:'Segoe UI',sans-serif;
+  overflow:hidden;
+  background:linear-gradient(-45deg,#ff758c,#ff7eb3,#fad0c4,#ff9a9e);
+  background-size:400% 400%;
+  animation:gradient 12s ease infinite;
+}
+
+@keyframes gradient{
+  0%{background-position:0% 50%;}
+  50%{background-position:100% 50%;}
+  100%{background-position:0% 50%;}
+}
+
+.screen{
+  display:none;
+  height:100vh;
+  width:100vw;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  position:relative;
+  padding:20px;
+}
+
+.active{display:flex;}
+
+h1{
+  font-size:40px;
+  color:white;
+  text-shadow:0 5px 15px rgba(0,0,0,0.4);
+}
+
+p{
+  font-size:20px;
+  color:white;
+  text-shadow:0 3px 10px rgba(0,0,0,0.4);
+}
+
+button{
+  padding:14px 30px;
+  border:none;
+  border-radius:30px;
+  font-size:18px;
+  cursor:pointer;
+  margin-top:20px;
+  background:linear-gradient(45deg,#ff4d6d,#ff758c);
+  color:white;
+  box-shadow:0 8px 20px rgba(0,0,0,0.3);
+  transition:0.3s;
+}
+
+button:hover{
+  transform:scale(1.1);
+}
+
+.videoContainer{
+  width:85%;
+  max-width:1000px;
+  aspect-ratio:16/9;
+  margin-top:20px;
+  background:black;
+  border-radius:20px;
+  overflow:hidden;
+  box-shadow:0 15px 40px rgba(0,0,0,0.5);
+}
+
+.videoContainer video{
+  width:100%;
+  height:100%;
+  object-fit:contain;
+}
+
+.loveImage{
+  width:280px;
+  border-radius:20px;
+  margin:20px 0;
+  box-shadow:0 10px 30px rgba(0,0,0,0.4);
+  transition:0.5s;
+}
+
+#yes{
+  position:absolute;
+  bottom:15%;
+  left:38%;
+}
+
+#no{
+  position:absolute;
+  bottom:15%;
+  left:55%;
+  width:110px;
+  height:50px;
+  border-radius:30px;
+  background:gray;
+  color:white;
+  line-height:50px;
+  cursor:pointer;
+}
+
+#result{display:none;}
+
+.finalImage{
+  width:320px;
+  border-radius:25px;
+  margin-top:20px;
+  box-shadow:0 15px 40px rgba(0,0,0,0.8);
+  animation:glow 2s infinite alternate;
+}
+
+@keyframes glow{
+  from{box-shadow:0 0 20px #ff4d6d;}
+  to{box-shadow:0 0 40px #ff99ac;}
+}
+
+.heart{
+  position:absolute;
+  font-size:26px;
+  animation:floatUp 5s linear infinite;
+}
+
+@keyframes floatUp{
+  0%{transform:translateY(0);opacity:1;}
+  100%{transform:translateY(-900px);opacity:0;}
+}
+
+.glow{
+  animation:glowText 2s ease-in-out infinite alternate;
+}
+
+@keyframes glowText{
+  from{text-shadow:0 0 10px #fff;}
+  to{text-shadow:0 0 25px #ff4d6d;}
+}
+</style>
+</head>
+
+<body>
+
+<div id="intro" class="screen active">
+  <h1 class="glow">Hiiiii My Nickal 🥺💖</h1>
+  <p>This is not just a page…</p>
+  <p>This is my heart coded for you 💻❤️</p>
+  <p>Ready for something special? 😌✨</p>
+  <button onclick="goScene()">Start the Magic 💕</button>
+</div>
+
+<div id="scene" class="screen">
+  <h1>Waitttt 😏💘</h1>
+  <p>Konjam build-up venum laaa…</p>
+  <p>wait pannu da thango...💖</p>
+  <button onclick="goVideo()">Okay Show Me 😌</button>
+</div>
+
+<div id="videoScreen" class="screen">
+  <h1>Deiii... Mottaiii..... 💞</h1>
+
+  <div class="videoContainer">
+    <video id="video" controls playsinline>
+      <source src="video1.mp4" type="video/mp4">
+    </video>
+  </div>
+
+  <button onclick="goValentine()">Continue ❤️</button>
+</div>
+
+<div id="valentine" class="screen">
+  <h1 id="mainText">Will you be my forever Valentine? 🥺💍💖</h1>
+
+  <img id="loveImg" class="loveImage">
+
+  <button id="yes" onclick="yesClicked()">YES 💖</button>
+  <div id="no" onmouseover="moveNo()">NO 😭</div>
+
+  <div id="result">
+    <h1>Nickal ❤️ Roopa 💞</h1>
+    <p>You just made me the happiest person alive 😭✨</p>
+    <p>Forever starts now 💍</p>
+    <p>I will love you in every lifetime 🥺💘</p>
+
+    <img src="ourphoto.jpeg" class="finalImage">
+    <p>Love you forever 😘💖</p>
+  </div>
+</div>
+
+<!-- ✅ TWO SONGS ADDED -->
+<audio id="sadSong" src="sadsong.mp3"></audio>
+<audio id="loveSong" src="lovesong.mp3"></audio>
+
+<script>
+
+const images=["img.jpeg","img1.jpeg","img2.jpeg","img3.jpeg"];
+let imgIndex=0;
+let slideInterval=null;
+let yesSize=18;
+
+function switchScreen(id){
+  document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+}
+
+function goScene(){switchScreen("scene");}
+
+function goVideo(){
+  switchScreen("videoScreen");
+  document.getElementById("video").play();
+}
+
+function goValentine(){
+  switchScreen("valentine");
+
+  // PLAY SAD SONG
+  const sad=document.getElementById("sadSong");
+  sad.currentTime=0;
+  sad.play().catch(()=>{});
+
+  startSlideshow();
+}
+
+function startSlideshow(){
+  const img=document.getElementById("loveImg");
+  img.src=images[0];
+
+  if(slideInterval) return;
+
+  slideInterval=setInterval(()=>{
+    imgIndex=(imgIndex+1)%images.length;
+    img.src=images[imgIndex];
+  },2500);
+}
+
+function moveNo(){
+  const no=document.getElementById("no");
+  no.style.left=Math.random()*80+"%";
+  no.style.top=Math.random()*80+"%";
+
+  const yes=document.getElementById("yes");
+  yesSize+=4;
+  yes.style.fontSize=yesSize+"px";
+}
+
+function yesClicked(){
+
+  // STOP SAD SONG
+  const sad=document.getElementById("sadSong");
+  sad.pause();
+  sad.currentTime=0;
+
+  // PLAY LOVE SONG
+  const love=document.getElementById("loveSong");
+  love.currentTime=0;
+  love.play().catch(()=>{});
+
+  document.getElementById("yes").style.display="none";
+  document.getElementById("no").style.display="none";
+  document.getElementById("loveImg").style.display="none";
+  document.getElementById("mainText").style.display="none";
+  document.getElementById("result").style.display="block";
+
+  createHearts();
+}
+
+function createHearts(){
+  for(let i=0;i<40;i++){
+    const h=document.createElement("div");
+    h.className="heart";
+    h.innerHTML="💖";
+    h.style.left=Math.random()*100+"vw";
+    h.style.animationDuration=(Math.random()*3+2)+"s";
+    document.body.appendChild(h);
+  }
+}
+
+</script>
+
+</body>
+</html>
+
